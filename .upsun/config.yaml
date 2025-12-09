@@ -1,0 +1,22 @@
+# Upsun configuration, generated using AI at: 2025-12-09T11:20:29+01:00
+# AI can make mistakes. Please modify this file to suit your needs.
+applications:
+  node-hello:
+    type: nodejs:24
+
+    build:
+      flavor: none
+
+    hooks:
+      build: |
+        set -ex
+        npm install
+
+    web:
+      commands:
+        start: npm start
+
+routes:
+  https://{default}/:
+    type: upstream
+    upstream: node-hello:http
